@@ -1,0 +1,15 @@
+WIFI_SSID = "MY_WIFI_SSID"
+WIFI_PASSWORD = "MY_WIFI_PASSWORD"
+
+MQTT_BROKER = "mqtt.clearsky.idv.tw"
+MQTT_PORT = 1883
+
+MQTT_USER = "MY_MQTT_USER"
+MQTT_PASS = "MY_MQTT_PASSWORD"
+
+STUDENT_ID = "D1546852"
+
+CLIENT_ID = STUDENT_ID.encode()
+
+TOPIC_DATA = (STUDENT_ID + "/aita/esp32/co2").encode()
+TOPIC_STATUS = (STUDENT_ID + "/aita/esp32/status").encode()
