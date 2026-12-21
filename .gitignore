@@ -11,3 +11,4 @@ data/history.json
 # Secrets
 .env
 config.py
+wifi_config.py
