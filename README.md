@@ -38,8 +38,9 @@
 若電腦端需要 MQTT 帳密，請依 `src/config.example.py` 建立本機的 `src/config.py` 並填入設定。
 
 ```powershell
+cd python
 uv sync
-uv run src/main.py
+uv run main.py
 ```
 
 啟動後可在選單中查看歷史紀錄、統計分析，或依 CO₂ 數值搜尋紀錄。
