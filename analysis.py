@@ -7,7 +7,6 @@ def average_co2(data):
 
     return total / len(data)
 
-
 # 計算平均溫度
 def average_temperature(data):
     total = 0
@@ -17,7 +16,6 @@ def average_temperature(data):
 
     return total / len(data)
 
-
 # 計算平均濕度
 def average_humidity(data):
     total = 0
@@ -26,7 +24,6 @@ def average_humidity(data):
         total += item["humidity"]
 
     return total / len(data)
-
 
 # 找出最高 CO2
 def max_co2(data):
@@ -38,7 +35,6 @@ def max_co2(data):
 
     return highest
 
-
 # 找出最低 CO2
 def min_co2(data):
     lowest = data[0]["co2"]
@@ -48,7 +44,6 @@ def min_co2(data):
             lowest = item["co2"]
 
     return lowest
-
 
 # 統計各狀態次數
 def count_status(data):

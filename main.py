@@ -4,8 +4,7 @@ from analysis import max_co2, min_co2, count_status
 from search import search_co2
 from receiver import start_receiver, stop_receiver
 
-
-# 顯示所有歷史紀錄
+# 歷史紀錄
 def show_history():
     data = load_data()
 
@@ -21,8 +20,7 @@ def show_history():
         print("濕度：", item["humidity"], "%")
         print("狀態：", item["status"])
 
-
-# 顯示統計分析
+# 統計分析
 def show_analysis():
     data = load_data()
 
@@ -42,7 +40,6 @@ def show_analysis():
     print("正常次數：", normal)
     print("注意次數：", attention)
     print("警告次數：", warning)
-
 
 # 搜尋 CO2 歷史紀錄
 def search_history():
@@ -73,7 +70,6 @@ def search_history():
         print("溫度：", item["temperature"], "°C")
         print("濕度：", item["humidity"], "%")
         print("狀態：", item["status"])
-
 
 # 主程式
 def main():
