@@ -14,5 +14,85 @@
         "device": "online",
         "humidity": 64.24,
         "time": "2026-12-22 21:03:15"
+    },
+    {
+        "co2": 919,
+        "temperature": 22.77,
+        "status": "注意",
+        "device": "online",
+        "humidity": 64.24,
+        "time": "2026-12-22 21:06:13"
+    },
+    {
+        "co2": 1099,
+        "temperature": 22.9,
+        "status": "警告",
+        "device": "online",
+        "humidity": 63.28,
+        "time": "2026-12-22 22:35:55"
+    },
+    {
+        "co2": 1000,
+        "temperature": 23.92,
+        "status": "警告",
+        "device": "online",
+        "humidity": 56.65,
+        "time": "2026-12-22 22:36:59"
+    },
+    {
+        "co2": 614,
+        "temperature": 22.21,
+        "status": "正常",
+        "device": "online",
+        "humidity": 63.98,
+        "time": "2026-12-22 22:43:09"
+    },
+    {
+        "co2": 610,
+        "temperature": 22.13,
+        "status": "正常",
+        "device": "online",
+        "humidity": 64.21,
+        "time": "2026-12-22 22:43:11"
+    },
+    {
+        "co2": 607,
+        "temperature": 22.06,
+        "status": "正常",
+        "device": "online",
+        "humidity": 64.47,
+        "time": "2026-12-22 22:43:16"
+    },
+    {
+        "co2": 606,
+        "temperature": 22.0,
+        "status": "正常",
+        "device": "online",
+        "humidity": 64.7,
+        "time": "2026-12-22 22:43:21"
+    },
+    {
+        "co2": 604,
+        "temperature": 21.95,
+        "status": "正常",
+        "device": "online",
+        "humidity": 64.91,
+        "time": "2026-12-22 22:43:26"
+    },
+    {
+        "co2": 603,
+        "temperature": 21.91,
+        "status": "正常",
+        "device": "online",
+        "humidity": 65.11,
+        "time": "2026-12-22 22:43:31"
+    },
+    {
+        "co2": 601,
+        "temperature": 21.87,
+        "status": "正常",
+        "device": "online",
+        "humidity": 65.26,
+        "time": "2026-12-22 22:43:36"
     }
 ]
