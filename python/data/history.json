@@ -1,0 +1,10 @@
+[
+    {
+        "co2": 919,
+        "temperature": 22.77,
+        "status": "注意",
+        "device": "online",
+        "humidity": 64.24,
+        "time": "2026-12-22 20:59:40"
+    }
+]
