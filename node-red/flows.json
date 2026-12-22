@@ -1,0 +1,311 @@
+[
+    {
+        "id": "c2e431cecb9f08ec",
+        "type": "tab",
+        "label": "流程3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4c0a253fce891fed",
+        "type": "mqtt in",
+        "z": "c2e431cecb9f08ec",
+        "name": "",
+        "topic": "D1546852/aita/esp32/co2",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "08b46eebc5cf7c34",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "ddebb08148dd4693",
+                "e23305a186776458"
+            ]
+        ]
+    },
+    {
+        "id": "1fc88935c25a2ec4",
+        "type": "ui_gauge",
+        "z": "c2e431cecb9f08ec",
+        "name": "",
+        "group": "681ac7b763d1d483",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "co2",
+        "label": "units",
+        "format": "{{value}}",
+        "min": "400",
+        "max": "1500",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 770,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "5c979303e1e7705b",
+        "type": "function",
+        "z": "c2e431cecb9f08ec",
+        "name": "function 5",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    try {\n        data = JSON.parse(data);\n    } catch (e) {\n        return null;\n    }\n}\n\nif (!data || data.device === \"offline\" || data.co2 === null || data.co2 === undefined) {\n    return null;\n}\n\nmsg.payload = Number(data.co2);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 220,
+        "wires": [
+            [
+                "1fc88935c25a2ec4"
+            ]
+        ]
+    },
+    {
+        "id": "7cb373d15a778025",
+        "type": "function",
+        "z": "c2e431cecb9f08ec",
+        "name": "function 6",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    try {\n        data = JSON.parse(data);\n    } catch (e) {\n        return null;\n    }\n}\n\nif (!data || data.device === \"offline\" || data.temperature === null || data.temperature === undefined) {\n    return null;\n}\n\nmsg.payload = Number(data.temperature);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 320,
+        "wires": [
+            [
+                "c0e27a338349ec98"
+            ]
+        ]
+    },
+    {
+        "id": "c9ba726fce7e98c2",
+        "type": "function",
+        "z": "c2e431cecb9f08ec",
+        "name": "function 7",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    try {\n        data = JSON.parse(data);\n    } catch (e) {\n        return null;\n    }\n}\n\nif (!data || data.device === \"offline\" || data.humidity === null || data.humidity === undefined) {\n    return null;\n}\n\nmsg.payload = Number(data.humidity);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 440,
+        "wires": [
+            [
+                "564b1b37f9c4977b"
+            ]
+        ]
+    },
+    {
+        "id": "c0e27a338349ec98",
+        "type": "ui_gauge",
+        "z": "c2e431cecb9f08ec",
+        "name": "",
+        "group": "681ac7b763d1d483",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "temperature",
+        "label": "units",
+        "format": "{{value}}",
+        "min": "5",
+        "max": "35",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 790,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "564b1b37f9c4977b",
+        "type": "ui_gauge",
+        "z": "c2e431cecb9f08ec",
+        "name": "",
+        "group": "681ac7b763d1d483",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "humidity",
+        "label": "units",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 780,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "ddebb08148dd4693",
+        "type": "debug",
+        "z": "c2e431cecb9f08ec",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "e23305a186776458",
+        "type": "json",
+        "z": "c2e431cecb9f08ec",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 370,
+        "y": 120,
+        "wires": [
+            [
+                "5c979303e1e7705b",
+                "7cb373d15a778025",
+                "c9ba726fce7e98c2",
+                "49cc1b41f18706b5"
+            ]
+        ]
+    },
+    {
+        "id": "46a0bf7ae3363e82",
+        "type": "ui_text",
+        "z": "c2e431cecb9f08ec",
+        "group": "681ac7b763d1d483",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 770,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "49cc1b41f18706b5",
+        "type": "function",
+        "z": "c2e431cecb9f08ec",
+        "name": "function 4",
+        "func": "let data = msg.payload;\n\nif (typeof data === \"string\") {\n    try {\n        data = JSON.parse(data);\n    } catch (e) {\n        return null;\n    }\n}\n\nif (!data || data.device === \"offline\" || !data.status) {\n    return null;\n}\n\nmsg.payload = String(data.status);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 120,
+        "wires": [
+            [
+                "46a0bf7ae3363e82"
+            ]
+        ]
+    },
+    {
+        "id": "08b46eebc5cf7c34",
+        "type": "mqtt-broker",
+        "name": "mqtt_test",
+        "broker": "mqtt.clearsky.idv.tw",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "D1546852_esp32",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "681ac7b763d1d483",
+        "type": "ui_group",
+        "name": "mqtt_test",
+        "tab": "ad216d1ba9c65557",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ad216d1ba9c65557",
+        "type": "ui_tab",
+        "name": "ESP32_DHT11",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "82dc02a2a0b0b65e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

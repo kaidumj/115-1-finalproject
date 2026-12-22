@@ -1,17 +1,13 @@
-# 使用遞迴搜尋 CO2
-def search_co2(data, target, index=0):
-    """遞迴搜尋符合 CO2 數值的歷史紀錄"""
+def search_co2(data, target, matched=None):
 
-    # 終止條件
-    if index >= len(data):
-        return []
+    if matched is None:
+        matched = []
 
-    # 建立結果串列
-    result = []
+    if not data:
+        return matched
 
-    # 判斷是否符合搜尋數值
-    if data[index]["co2"] == target:
-        result.append(data[index])
+    head = data[0]
+    if head.get("co2") == target:
+        matched.append(head)
 
-    # 遞迴搜尋下一筆
-    return result + search_co2(data, target, index + 1)
+    return search_co2(data[1:], target, matched)

@@ -73,5 +73,5 @@ uv run src/main.py
 
 **AI 使用聲明:**
 
-本專題使用 ChatGPT 協助釐清程式錯誤、整理模組架構及撰寫報告文字。
-本專體使用 Gemini 生成系統架構圖、網路與通訊規劃圖、程式架構圖。
+本專題使用 ChatGPT 協助潤飾報告文字、撰寫電腦端search.py、receiver.py 與 storage.py的程式、分析Dashboard 無法同步的原因與修改function節點程式、main.py檔發生KeyboardInterrupt時，將主程式的結束處理與資源清理分開，使用 try...except...finally 那邊。
+使用 Gemini 協助生成系統架構圖、網路與通訊規劃圖、程式架構圖與測試案例表
